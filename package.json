@@ -1,0 +1,9 @@
+{
+"name":"THE_NOISE_MACHINE",
+"scripts":{
+"start":"node server.js"
+},
+"dependencies":{
+"express":"^4"
+}
+}
