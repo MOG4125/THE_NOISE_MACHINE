@@ -3,18 +3,62 @@ require(
 "fs"
 );
 
+const archiver=
+require(
+"archiver"
+);
+
 fs.mkdirSync(
-"./build",
+"./output",
 {
 recursive:true
 }
 );
 
-fs.writeFileSync(
-"./build/THE_NOISE_MACHINE.vst3.zip",
-"placeholder"
+const stream=
+
+fs.createWriteStream(
+
+"./output/THE_NOISE_MACHINE.zip"
+
 );
 
-console.log(
-"done"
+const zip=
+
+archiver(
+"zip"
 );
+
+zip.pipe(
+stream
+);
+
+zip.append(
+
+`
+THE NOISE MACHINE
+
+PLACE:
+
+THE_NOISE_MACHINE.pd
+
+metal_background.png
+
+logo.png
+
+grille.png
+
+scratches.png
+
+IN THIS ZIP
+
+`,
+
+{
+name:
+"README.txt"
+}
+
+);
+
+zip.finalize();
