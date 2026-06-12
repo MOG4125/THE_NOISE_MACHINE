@@ -4,8 +4,6 @@ services:
 
   runtime: node
 
-  buildCommand:
-    npm install
+  buildCommand: npm install
 
-  startCommand:
-    npm start
+  startCommand: npm start
