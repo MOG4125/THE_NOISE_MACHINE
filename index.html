@@ -1,60 +1,94 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>THE NOISE MACHINE</title>
+<meta charset="utf-8">
+<title>THE NOISE MACHINE BUILDER</title>
+
 <style>
+
 body{
-font-family:sans-serif;
-display:grid;
-place-items:center;
+margin:0;
 height:100vh;
+
+display:grid;
+
+place-items:center;
+
+background:black;
+
+color:white;
+
+font-family:sans-serif;
 }
 
 button{
-font-size:40px;
-padding:30px;
+
+font-size:50px;
+
+padding:40px;
+
 }
+
 </style>
+
 </head>
 
 <body>
 
-<button onclick="build()">
+<button id="build">
 BUILD THE NOISE MACHINE
 </button>
 
 <script>
-async function build(){
+
+document
+.getElementById(
+"build"
+)
+
+.onclick=
+
+async()=>{
 
 const r=
+
 await fetch(
 "/build",
 {
 method:"POST"
-});
+}
+);
 
 const blob=
+
 await r.blob();
 
 const url=
-URL.createObjectURL(
+
+URL
+.createObjectURL(
 blob
 );
 
 const a=
-document.createElement(
+
+document
+.createElement(
 "a"
 );
 
-a.href=url;
+a.href=
+url;
 
 a.download=
-"THE_NOISE_MACHINE.vst3.zip";
+"THE_NOISE_MACHINE.zip";
 
 a.click();
 
-}
+};
+
 </script>
 
 </body>
+
 </html>
