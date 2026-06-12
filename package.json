@@ -1,9 +1,17 @@
 {
-"name":"THE_NOISE_MACHINE",
-"scripts":{
-"start":"node server.js"
-},
+"name":"noise-machine",
+
 "dependencies":{
-"express":"^4"
+
+"express":"latest",
+
+"archiver":"latest"
+
+},
+
+"scripts":{
+
+"start":"node server.js"
+
 }
 }
