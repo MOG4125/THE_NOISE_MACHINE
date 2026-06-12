@@ -1,34 +1,55 @@
 const express=
-require("express");
+require(
+"express"
+);
 
-const exec=
-require("child_process")
-.exec;
+const fs=
+require(
+"fs"
+);
+
+const path=
+require(
+"path"
+);
+
+const child=
+require(
+"child_process"
+);
 
 const app=
 express();
 
 app.use(
-express.static(".")
+express.static(
+"."
+)
 );
 
 app.post(
 "/build",
+
 (req,res)=>{
 
-exec(
-"node build-plugin.js",
+child.execSync(
 
-()=>{
+"node build-plugin.js"
+
+);
 
 res.download(
-"./build/THE_NOISE_MACHINE.vst3.zip"
+
+"./output/THE_NOISE_MACHINE.zip"
+
 );
 
-});
+}
 
-});
+);
 
 app.listen(
+
 10000
-);
+
+); 
